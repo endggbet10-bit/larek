@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ларёк: путь к торговой сети</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1><span id="header-kiosk-name">Уличный ларёк</span> <span id="player-name"></span></h1>
+
+        <section aria-labelledby="level-title">
+            <h2 id="level-title">Уровень ларька: 1</h2>
+            <p>Развитие до следующего уровня</p>
+            <progress id="development-progress" value="0" max="100">0%</progress>
+            <p id="development-text">0 из 100 очков развития</p>
+        </section>
+
+        <section aria-label="Основные показатели">
+            <p>Чистый баланс: <strong id="rub-balance">1 000 ₽</strong></p>
+            <p>Доход за день: <strong id="day-income">0 ₽</strong></p>
+            <p>Кредиты снабжения: <strong id="supply-balance">120 СК</strong></p>
+            <p>Монеты труда: <strong id="labor-balance">80 МТ</strong></p>
+            <p>Репутация: <strong id="reputation-value">0</strong></p>
+        </section>
+
+        <section class="game-day" aria-label="Игровой день">
+            <p>Игровой день: <strong id="day-time">10:00</strong></p>
+            <button type="button" id="skip-day-button">Пропустить день</button>
+        </section>
+    </header>
+
+    <main>
+        <div class="game-actions" aria-label="Действия игрока">
+            <button type="button" class="profile-button" id="open-profile-button">
+                <span class="profile-mini-avatar" aria-hidden="true">●</span>
+                Профиль
+            </button>
+            <button type="button" class="history-button" id="open-history-button">
+                История покупок
+            </button>
+        </div>
+
+        <section aria-labelledby="shop-status-title">
+            <h2 id="shop-status-title">Мой ларёк</h2>
+
+            <article>
+                <h3 id="kiosk-name">Название: Уличный ларёк</h3>
+                <p id="kiosk-card-level">Уровень: 1</p>
+                <p>Статус: Закрыт</p>
+                <p>Местоположение: Городской рынок</p>
+
+                <button type="button">Открыть ларёк</button>
+            </article>
+
+            <article>
+                <h3>Состояние ларька</h3>
+                <dl>
+                    <dt>Вместимость</dt>
+                    <dd>10 единиц товара</dd>
+                    <dt>Клиентов за день</dt>
+                    <dd>До 5</dd>
+                    <dt>Работники</dt>
+                    <dd id="shop-worker-count">1 место для продавца</dd>
+                </dl>
+            </article>
+        </section>
+
+        <section aria-labelledby="products-title">
+            <h2 id="products-title">Товары</h2>
+
+            <div class="purchase-control">
+                <label for="purchase-quantity">Количество за одно нажатие</label>
+                <select id="purchase-quantity" name="purchase-quantity">
+                    <option value="1">1 товар</option>
+                    <option value="5">5 товаров</option>
+                    <option value="10">10 товаров</option>
+                    <option value="20">20 товаров</option>
+                    <option value="50">50 товаров</option>
+                </select>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Товар</th>
+                        <th scope="col">Закупка (СК)</th>
+                        <th scope="col">Цена продажи</th>
+                        <th scope="col">На складе</th>
+                        <th scope="col">Действие</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Хлеб</td>
+                        <td>12 СК</td>
+                        <td>35 ₽</td>
+                        <td>20 шт.</td>
+                        <td><button type="button">Закупить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Молоко</td>
+                        <td>16 СК</td>
+                        <td>65 ₽</td>
+                        <td>20 шт.</td>
+                        <td><button type="button">Закупить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Яйца</td>
+                        <td>20 СК</td>
+                        <td>95 ₽</td>
+                        <td>20 шт.</td>
+                        <td><button type="button">Закупить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Конфеты</td>
+                        <td>18 СК</td>
+                        <td>30 ₽</td>
+                        <td>20 шт.</td>
+                        <td><button type="button">Закупить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Зефир</td>
+                        <td>22 СК</td>
+                        <td>38 ₽</td>
+                        <td>20 шт.</td>
+                        <td><button type="button">Закупить</button></td>
+                    </tr>
+                    <tr>
+                        <td>Колбаса</td>
+                        <td>35 СК</td>
+                        <td>55 ₽</td>
+                        <td>20 шт.</td>
+                        <td><button type="button">Закупить</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section aria-labelledby="upgrades-title">
+            <h2 id="upgrades-title">Улучшения ларька</h2>
+
+            <label class="shop-upgrade-selector">
+                Магазин для улучшения
+                <select id="upgrade-shop-select">
+                    <option value="central-market">улица Новаторов — Уличный ларёк</option>
+                </select>
+            </label>
+
+            <article>
+                <h3>Расширить склад</h3>
+                <p>Увеличит вместимость до 15 единиц товара.</p>
+                <p>Стоимость: <strong>500 ₽</strong></p>
+                <button type="button">Купить улучшение</button>
+            </article>
+
+            <article>
+                <h3>Добавить прилавок</h3>
+                <p>Позволит обслуживать больше покупателей.</p>
+                <p>Стоимость: <strong>750 ₽</strong></p>
+                <button type="button">Купить улучшение</button>
+            </article>
+
+            <article>
+                <h3>Красивый знак</h3>
+                <p>Увеличит приток посетителей и репутацию.</p>
+                <p>Стоимость: <strong>300 ₽</strong></p>
+                <button type="button">Купить улучшение</button>
+            </article>
+        </section>
+
+        <section aria-labelledby="goals-title">
+            <h2 id="goals-title">Задачи</h2>
+
+            <ul>
+                <li id="goal-first-product">
+                    <strong>Закупить первый товар</strong>
+                    <p><span id="goal-first-product-status">Не выполнено</span> · Награда: 10 очков развития</p>
+                    <button type="button" class="claim-button" id="claim-first-product" hidden>Забрать награду</button>
+                </li>
+                <li>
+                    <strong>Заработать 500 ₽</strong>
+                    <p id="goal-earned-progress">Прогресс: 0 из 500 ₽</p>
+                    <button type="button" class="claim-button" id="claim-earned" hidden>Забрать награду</button>
+                </li>
+                <li>
+                    <strong>Получить 10 репутации</strong>
+                    <p id="goal-reputation-progress">Прогресс: 0 из 10</p>
+                    <button type="button" class="claim-button" id="claim-reputation" hidden>Забрать награду</button>
+                </li>
+                <li>
+                    <strong>Открыть мини-магазин</strong>
+                    <p id="goal-network-progress">Откроется после достижения 2 уровня сети</p>
+                    <button type="button" class="claim-button" id="claim-network" hidden>Забрать награду</button>
+                </li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="network-title">
+            <h2 id="network-title">Торговая сеть</h2>
+
+            <details open>
+                <summary>Открыть карту города</summary>
+
+                <figure aria-labelledby="city-map-title">
+                    <h3 id="city-map-title">Карта города «Солнечный»</h3>
+
+                    <svg viewBox="0 0 720 420" role="img" aria-labelledby="city-map-title city-map-description">
+                        <desc id="city-map-description">Схема улиц города с доступными точками для магазинов.</desc>
+
+                        <rect x="40" y="40" width="640" height="340" rx="12" class="city-border"/>
+
+                        <path d="M 40 175 H 680 M 220 40 V 380 M 430 40 V 380 M 40 285 H 680" class="main-road"/>
+                        <path d="M 40 175 H 680 M 220 40 V 380 M 430 40 V 380 M 40 285 H 680" class="road-center"/>
+                        <path d="M 120 40 V 380 M 330 40 V 380 M 540 40 V 380 M 40 105 H 680 M 40 235 H 680 M 40 335 H 680" class="small-road"/>
+
+                        <g class="park" aria-label="Городской парк">
+                            <rect x="455" y="54" width="210" height="90" rx="8"/>
+                            <circle cx="485" cy="82" r="9"/><circle cx="520" cy="115" r="7"/>
+                            <circle cx="600" cy="75" r="8"/><circle cx="638" cy="112" r="10"/>
+                        </g>
+
+                        <g class="houses">
+                            <rect x="66" y="62" width="65" height="42"/><rect x="145" y="62" width="55" height="42"/>
+                            <rect x="250" y="62" width="72" height="42"/><rect x="340" y="62" width="68" height="42"/>
+                            <rect x="66" y="205" width="54" height="55"/><rect x="145" y="205" width="58" height="55"/>
+                            <rect x="250" y="205" width="65" height="55"/><rect x="340" y="205" width="72" height="55"/>
+                            <rect x="455" y="305" width="58" height="48"/><rect x="535" y="305" width="65" height="48"/>
+                            <rect x="615" y="305" width="48" height="48"/>
+                        </g>
+
+                        <g class="shop-point occupied" data-location="central-market">
+                            <circle cx="250" cy="145" r="20"/>
+                            <path d="M242 145h16v10h-16z M246 141h8v4h-8z"/>
+                            <text x="250" y="178" text-anchor="middle">улица Новаторов</text>
+                        </g>
+
+                        <g class="shop-point available" data-location="revolution-street">
+                            <circle cx="470" cy="165" r="18"/>
+                            <path d="M462 165h16v10h-16z M466 161h8v4h-8z"/>
+                            <text x="470" y="198" text-anchor="middle">улица Революции</text>
+                        </g>
+
+                        <g class="shop-point available" data-location="lenin-street">
+                            <circle cx="560" cy="250" r="18"/>
+                            <path d="M552 250h16v10h-16z M556 246h8v4h-8z"/>
+                            <text x="560" y="282" text-anchor="middle">улица Ленина</text>
+                        </g>
+
+                        <g class="shop-point available" data-location="railway-street">
+                            <circle cx="300" cy="315" r="18"/>
+                            <path d="M292 315h16v10h-16z M296 311h8v4h-8z"/>
+                            <text x="300" y="348" text-anchor="middle">Вокзальная улица</text>
+                        </g>
+
+                        <g class="shop-point available" data-location="embankment-street">
+                            <circle cx="130" cy="250" r="18"/>
+                            <path d="M122 250h16v10h-16z M126 246h8v4h-8z"/>
+                            <text x="130" y="282" text-anchor="middle">Набережная улица</text>
+                        </g>
+
+                        <g class="shop-point available" data-location="peace-avenue">
+                            <circle cx="195" cy="105" r="18"/>
+                            <path d="M187 105h16v10h-16z M191 101h8v4h-8z"/>
+                            <text x="195" y="138" text-anchor="middle">проспект Мира</text>
+                        </g>
+
+                        <g class="shop-point available" data-location="garden-street">
+                            <circle cx="390" cy="250" r="18"/>
+                            <path d="M382 250h16v10h-16z M386 246h8v4h-8z"/>
+                            <text x="390" y="282" text-anchor="middle">Садовая улица</text>
+                        </g>
+
+                        <g class="shop-point available" data-location="builders-street">
+                            <circle cx="625" cy="335" r="18"/>
+                            <path d="M617 335h16v10h-16z M621 331h8v4h-8z"/>
+                            <text x="625" y="368" text-anchor="middle">улица Строителей</text>
+                        </g>
+
+                        <g class="map-legend">
+                            <circle cx="58" cy="402" r="7"/>
+                            <text x="72" y="406">занятая точка</text>
+                            <circle cx="205" cy="402" r="7"/>
+                            <text x="219" y="406">доступная точка</text>
+                        </g>
+                    </svg>
+                </figure>
+
+                <form id="location-form">
+                    <fieldset>
+                        <legend>Выберите точку для размещения магазина</legend>
+
+                        <label>
+                            <input type="radio" name="shop-location" value="central-market" data-name="улица Новаторов" data-cost="0" data-level="1" checked disabled>
+                            улица Новаторов — ваш первый ларёк
+                            <span>(занято)</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="shop-location" value="revolution-street" data-name="улица Революции" data-cost="5000" data-level="2">
+                            улица Революции — мини-магазин
+                            <span>Стоимость: 5 000 ₽; уровень сети: 2</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="shop-location" value="lenin-street" data-name="улица Ленина" data-cost="7500" data-level="3">
+                            улица Ленина — мини-магазин
+                            <span>Стоимость: 7 500 ₽; уровень сети: 3</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="shop-location" value="railway-street" data-name="Вокзальная улица" data-cost="15000" data-level="5">
+                            Вокзальная улица — супермаркет
+                            <span>Стоимость: 15 000 ₽; уровень сети: 5</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="shop-location" value="embankment-street" data-name="Набережная улица" data-cost="20000" data-level="6">
+                            Набережная улица — супермаркет
+                            <span>Стоимость: 20 000 ₽; уровень сети: 6</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="shop-location" value="peace-avenue" data-name="проспект Мира" data-cost="9500" data-level="4">
+                            проспект Мира — мини-магазин
+                            <span>Стоимость: 9 500 ₽; уровень сети: 4</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="shop-location" value="garden-street" data-name="Садовая улица" data-cost="12000" data-level="4">
+                            Садовая улица — супермаркет
+                            <span>Стоимость: 12 000 ₽; уровень сети: 4</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="shop-location" value="builders-street" data-name="улица Строителей" data-cost="25000" data-level="7">
+                            улица Строителей — торговый центр
+                            <span>Стоимость: 25 000 ₽; уровень сети: 7</span>
+                        </label>
+                    </fieldset>
+
+                    <button type="submit">Разместить магазин</button>
+                    <button type="reset">Сбросить выбор</button>
+                </form>
+
+                <section aria-labelledby="network-status-title">
+                    <h3 id="network-status-title">Состав торговой сети</h3>
+                    <dl>
+                        <dt>Уровень сети</dt>
+                        <dd id="network-level">1</dd>
+                        <dt>Точек продаж</dt>
+                        <dd id="network-count">1 из 8</dd>
+                        <dt>Баланс для открытия</dt>
+                        <dd>5 000 ₽</dd>
+                        <dt>Требуемая репутация</dt>
+                        <dd>25</dd>
+                    </dl>
+
+                    <article>
+                        <h4>улица Новаторов</h4>
+                        <p>Тип точки: Уличный ларёк</p>
+                        <p>Статус: Активна</p>
+                    </article>
+                </section>
+            </details>
+
+            <p>Следующая точка продаж откроется на карте после достижения требований.</p>
+        </section>
+
+        <section aria-labelledby="staff-title">
+            <div class="staff-heading">
+                <div>
+                    <h2 id="staff-title">Подбор сотрудников</h2>
+                    <p>Выберите кандидата для работы в одном из магазинов сети.</p>
+                </div>
+                <p class="staff-count">Работников: <strong id="staff-count">0</strong></p>
+            </div>
+
+            <div class="staff-grid" id="staff-grid">
+            </div>
+        </section>
+
+        <dialog class="funds-dialog" id="funds-dialog" aria-labelledby="funds-dialog-title">
+            <form method="dialog" id="funds-dialog-form">
+                <p class="dialog-icon" id="funds-dialog-icon" aria-hidden="true">₽</p>
+                <h2 id="funds-dialog-title">Недостаточно средств</h2>
+                <p id="funds-dialog-message">Для открытия этой точки не хватает средств.</p>
+
+                <dl class="funds-summary">
+                    <dt id="funds-required-label">Стоимость точки</dt>
+                    <dd id="funds-required">0 ₽</dd>
+                    <dt id="funds-available-label">Доступно на балансе</dt>
+                    <dd id="funds-available">0 ₽</dd>
+                </dl>
+
+                <button type="submit" value="close">Закрыть</button>
+            </form>
+        </dialog>
+
+        <dialog class="profile-dialog" id="profile-dialog" aria-labelledby="profile-dialog-title">
+            <form method="dialog" id="profile-form">
+                <div class="profile-avatar-preview" id="profile-avatar-preview">
+                    <span class="avatar-preview-hair"></span>
+                    <span class="avatar-preview-head"></span>
+                    <span class="avatar-preview-body"></span>
+                </div>
+
+                <h2 id="profile-dialog-title">Профиль игрока</h2>
+
+                <label for="profile-name-input">Никнейм</label>
+                <input id="profile-name-input" type="text" maxlength="24" required>
+
+                <fieldset class="avatar-options">
+                    <legend>Внешний вид</legend>
+
+                    <div>
+                        <span>Цвет волос</span>
+                        <label><input type="radio" name="hair-color" value="brown" checked> Коричневый</label>
+                        <label><input type="radio" name="hair-color" value="black"> Чёрный</label>
+                        <label><input type="radio" name="hair-color" value="blonde"> Русый</label>
+                    </div>
+
+                    <div>
+                        <span>Цвет одежды</span>
+                        <label><input type="radio" name="shirt-color" value="green" checked> Зелёный</label>
+                        <label><input type="radio" name="shirt-color" value="orange"> Оранжевый</label>
+                        <label><input type="radio" name="shirt-color" value="blue"> Синий</label>
+                    </div>
+                </fieldset>
+
+                <div class="profile-actions">
+                    <button type="submit" id="save-profile-button">Сохранить</button>
+                    <button type="button" id="close-profile-button" class="profile-close-button">Закрыть</button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog class="history-dialog" id="history-dialog" aria-labelledby="history-dialog-title">
+            <form method="dialog">
+                <div class="history-heading">
+                    <div>
+                        <h2 id="history-dialog-title">История покупок</h2>
+                        <p>Все действия с расходом средств.</p>
+                    </div>
+                    <button type="button" id="clear-history-button" class="clear-history-button">Очистить</button>
+                </div>
+
+                <ul id="purchase-history-list" class="purchase-history-list">
+                    <li class="history-empty">Покупок пока нет.</li>
+                </ul>
+
+                <button type="submit" value="close" class="history-close-button">Закрыть</button>
+            </form>
+        </dialog>
+    </main>
+
+    <footer>
+        <nav aria-label="Навигация игры">
+            <ul>
+                <li><a href="#shop-status-title">Ларёк</a></li>
+                <li><a href="#products-title">Товары</a></li>
+                <li><a href="#upgrades-title">Улучшения</a></li>
+                <li><a href="#goals-title">Задачи</a></li>
+                <li><a href="#network-title">Сеть</a></li>
+                <li><a href="#staff-title">Сотрудники</a></li>
+            </ul>
+        </nav>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
