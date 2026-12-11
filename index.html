@@ -48,10 +48,10 @@
             <article>
                 <h3 id="kiosk-name">Название: Уличный ларёк</h3>
                 <p id="kiosk-card-level">Уровень: 1</p>
-                <p>Статус: Закрыт</p>
+                <p id="kiosk-status">Статус: Закрыт</p>
                 <p>Местоположение: Городской рынок</p>
 
-                <button type="button">Открыть ларёк</button>
+                <button type="button" id="open-kiosk-button">Открыть ларёк</button>
             </article>
 
             <article>
@@ -81,7 +81,7 @@
                 </select>
             </div>
 
-            <table>
+            <table id="products-table">
                 <thead>
                     <tr>
                         <th scope="col">Товар</th>
@@ -292,49 +292,49 @@
                         <legend>Выберите точку для размещения магазина</legend>
 
                         <label>
-                            <input type="radio" name="shop-location" value="central-market" data-name="улица Новаторов" data-cost="0" data-level="1" checked disabled>
+                            <input type="radio" name="shop-location" value="central-market" data-name="улица Новаторов" data-type="Уличный ларёк" data-cost="0" data-level="1" checked disabled>
                             улица Новаторов — ваш первый ларёк
                             <span>(занято)</span>
                         </label>
 
                         <label>
-                            <input type="radio" name="shop-location" value="revolution-street" data-name="улица Революции" data-cost="5000" data-level="2">
+                            <input type="radio" name="shop-location" value="revolution-street" data-name="улица Революции" data-type="Мини-магазин" data-cost="5000" data-level="2">
                             улица Революции — мини-магазин
                             <span>Стоимость: 5 000 ₽; уровень сети: 2</span>
                         </label>
 
                         <label>
-                            <input type="radio" name="shop-location" value="lenin-street" data-name="улица Ленина" data-cost="7500" data-level="3">
+                            <input type="radio" name="shop-location" value="lenin-street" data-name="улица Ленина" data-type="Мини-магазин" data-cost="7500" data-level="3">
                             улица Ленина — мини-магазин
                             <span>Стоимость: 7 500 ₽; уровень сети: 3</span>
                         </label>
 
                         <label>
-                            <input type="radio" name="shop-location" value="railway-street" data-name="Вокзальная улица" data-cost="15000" data-level="5">
+                            <input type="radio" name="shop-location" value="railway-street" data-name="Вокзальная улица" data-type="Супермаркет" data-cost="15000" data-level="5">
                             Вокзальная улица — супермаркет
                             <span>Стоимость: 15 000 ₽; уровень сети: 5</span>
                         </label>
 
                         <label>
-                            <input type="radio" name="shop-location" value="embankment-street" data-name="Набережная улица" data-cost="20000" data-level="6">
+                            <input type="radio" name="shop-location" value="embankment-street" data-name="Набережная улица" data-type="Супермаркет" data-cost="20000" data-level="6">
                             Набережная улица — супермаркет
                             <span>Стоимость: 20 000 ₽; уровень сети: 6</span>
                         </label>
 
                         <label>
-                            <input type="radio" name="shop-location" value="peace-avenue" data-name="проспект Мира" data-cost="9500" data-level="4">
+                            <input type="radio" name="shop-location" value="peace-avenue" data-name="проспект Мира" data-type="Мини-магазин" data-cost="9500" data-level="4">
                             проспект Мира — мини-магазин
                             <span>Стоимость: 9 500 ₽; уровень сети: 4</span>
                         </label>
 
                         <label>
-                            <input type="radio" name="shop-location" value="garden-street" data-name="Садовая улица" data-cost="12000" data-level="4">
+                            <input type="radio" name="shop-location" value="garden-street" data-name="Садовая улица" data-type="Супермаркет" data-cost="12000" data-level="4">
                             Садовая улица — супермаркет
                             <span>Стоимость: 12 000 ₽; уровень сети: 4</span>
                         </label>
 
                         <label>
-                            <input type="radio" name="shop-location" value="builders-street" data-name="улица Строителей" data-cost="25000" data-level="7">
+                            <input type="radio" name="shop-location" value="builders-street" data-name="улица Строителей" data-type="Торговый центр" data-cost="25000" data-level="7">
                             улица Строителей — торговый центр
                             <span>Стоимость: 25 000 ₽; уровень сети: 7</span>
                         </label>
@@ -357,7 +357,7 @@
                         <dd>25</dd>
                     </dl>
 
-                    <article>
+                    <article data-shop-id="central-market">
                         <h4>улица Новаторов</h4>
                         <p>Тип точки: Уличный ларёк</p>
                         <p>Статус: Активна</p>
@@ -468,6 +468,16 @@
         </nav>
     </footer>
 
+    <script src="js/state.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/goals.js"></script>
+    <script src="js/day.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/upgrades.js"></script>
+    <script src="js/network.js"></script>
+    <script src="js/staff.js"></script>
+    <script src="js/profile.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>
