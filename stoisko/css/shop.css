@@ -1,0 +1,40 @@
+#shop-status-title {
+    grid-column: 1 / -1;
+}
+
+main > section:first-of-type {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+main > section:first-of-type article {
+    padding: 20px;
+    border: 1px solid var(--border);
+    background: var(--page);
+}
+
+#shop-status-title + article {
+    border-top: 4px solid var(--orange);
+}
+
+dl {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 16px;
+    margin: 0;
+}
+
+dt { color: var(--muted); }
+
+dd {
+    margin: 0;
+    font-weight: bold;
+    text-align: right;
+}
+
+@media (max-width: 680px) {
+    main > section:first-of-type {
+        grid-template-columns: 1fr;
+    }
+}

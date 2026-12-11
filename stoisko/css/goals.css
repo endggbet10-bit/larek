@@ -1,0 +1,28 @@
+section > ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+section > ul li {
+    min-height: 100px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--green);
+    border-radius: 12px;
+    background: var(--page);
+}
+
+section > ul li p {
+    margin: 8px 0 0;
+    color: var(--muted);
+}
+
+@media (max-width: 680px) {
+    section > ul {
+        grid-template-columns: 1fr;
+    }
+}
